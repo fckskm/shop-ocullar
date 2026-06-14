@@ -1,0 +1,752 @@
+/* zofuu — редакционный lookbook
+   молочная база, терракотовый акцент, тонкие линии */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f5efe3;
+    color: #2a221b;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* на главной hero превращается в широкую обложку с bg.png */
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .25s;
+}
+
+/* шапка: навигация по бокам, логотип по центру */
+.top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 30px 60px 22px;
+    border-bottom: 1px solid #e0d6c4;
+    background: #f5efe3;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.top .nav-left,
+.top .nav-right {
+    display: flex;
+    gap: 28px;
+}
+.top .nav-right { justify-content: flex-end; }
+
+.top .nav-left a,
+.top .nav-right a {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5a4c3e;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+}
+.top .nav-left a:hover,
+.top .nav-right a:hover {
+    color: #b85b34;
+    border-bottom-color: #b85b34;
+}
+.top .admin-link { color: #b85b34; }
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    text-align: center;
+    line-height: 1;
+    white-space: nowrap;
+}
+.logo span {
+    display: block;
+    font-style: normal;
+    font-family: 'Manrope', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #8a7a68;
+    margin-top: 4px;
+    font-weight: 300;
+}
+
+/* основной контейнер: больше воздуха */
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 70px 60px 120px;
+}
+
+/* типографика */
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.05;
+    margin: 0 0 24px;
+    letter-spacing: -0.5px;
+}
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    font-style: italic;
+    margin: 0 0 20px;
+    letter-spacing: 0;
+}
+
+.eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8a7a68;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #4a3f35;
+    line-height: 1.4;
+    max-width: 560px;
+    margin: 0 0 50px;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* hero на главной — фото-обложка во всю ширину */
+.hero {
+    position: relative;
+    height: 72vh;
+    min-height: 500px;
+    margin: -70px -60px 80px;
+    padding: 0;
+    background: #2a221b url('/bg.png') center / cover no-repeat;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+/* мягкий градиент снизу для читаемости текста */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(20, 14, 10, 0.62) 0%, rgba(20, 14, 10, 0.12) 45%, transparent 75%),
+        linear-gradient(to right, rgba(20, 14, 10, 0.35) 0%, transparent 50%);
+    pointer-events: none;
+}
+.hero .num,
+.hero .text {
+    position: relative;
+    z-index: 2;
+}
+/* большая римская цифра номера выпуска — в правом верхнем углу */
+.hero .num {
+    position: absolute;
+    top: 42px;
+    right: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 96px;
+    line-height: 0.85;
+    color: #f5efe3;
+    font-style: italic;
+    font-weight: 400;
+    opacity: 0.92;
+    margin: 0;
+}
+.hero .text {
+    padding: 0 60px 56px;
+    max-width: 760px;
+}
+.hero .text .eyebrow {
+    color: #f5efe3;
+    opacity: 0.78;
+    margin-bottom: 14px;
+    letter-spacing: 3.5px;
+}
+.hero .text h1 {
+    font-size: 84px;
+    line-height: 0.95;
+    color: #f5efe3;
+    margin-bottom: 10px;
+    font-style: italic;
+    letter-spacing: -0.5px;
+}
+.hero .text .by {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f5efe3;
+    opacity: 0.72;
+}
+
+/* каталог — 3 колонки со сдвигом */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px 50px;
+    margin-top: 20px;
+}
+.grid .card:nth-child(2n) { margin-top: 50px; }
+.grid .card:nth-child(3n) { margin-top: 0; }
+.grid .card:nth-child(3n+1) { margin-top: 0; }
+
+.card {
+    text-align: center;
+    display: block;
+}
+.card .pic {
+    aspect-ratio: 1 / 1;
+    background: #ece2d0;
+    overflow: hidden;
+    margin-bottom: 22px;
+    position: relative;
+    transition: transform .4s ease, filter .4s ease;
+}
+.card:hover .pic { transform: translateY(-6px); filter: brightness(1.03); }
+.card .pic img { width: 100%; height: 100%; object-fit: cover; }
+.card .pic .ph {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b3a48d;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.card .brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8a7a68;
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+.card .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+.card .price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #4a3f35;
+}
+.card .out {
+    margin-top: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b85b34;
+}
+
+/* карточка товара — текст слева, фото справа */
+.product {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: start;
+}
+.product .info { padding-top: 30px; }
+.product .info .eyebrow { margin-bottom: 14px; }
+.product .info h1 {
+    font-size: 56px;
+    margin-bottom: 18px;
+}
+.product .photo {
+    background: #ece2d0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+.product .photo img { width: 100%; height: 100%; object-fit: cover; }
+.product .photo .ph {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b3a48d;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.product .price-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #b85b34;
+    margin: 12px 0 28px;
+    line-height: 1;
+    font-style: italic;
+}
+.product .desc {
+    color: #4a3f35;
+    margin-bottom: 36px;
+    line-height: 1.7;
+}
+
+.label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8a7a68;
+    margin-bottom: 14px;
+}
+
+/* размеры — тонкие круги */
+.sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+.sizes .s {
+    min-width: 56px;
+    height: 56px;
+    padding: 0 14px;
+    border: 1px solid #c9bda9;
+    background: transparent;
+    color: #2a221b;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    border-radius: 50px;
+    transition: all .2s;
+}
+.sizes .s:hover:not(:disabled) {
+    border-color: #2a221b;
+}
+.sizes .s.active {
+    background: #2a221b;
+    color: #f5efe3;
+    border-color: #2a221b;
+}
+.sizes .s.gone {
+    color: #c9bda9;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.stock-line {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #8a7a68;
+    margin: 14px 0 28px;
+}
+
+/* кнопки — текст-ссылка со стрелкой */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    background: transparent;
+    color: #2a221b;
+    border: 0;
+    border-bottom: 1px solid #2a221b;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all .25s;
+}
+.btn .arrow {
+    display: inline-block;
+    transition: transform .25s;
+}
+.btn:hover {
+    color: #b85b34;
+    border-bottom-color: #b85b34;
+}
+.btn:hover .arrow { transform: translateX(6px); }
+.btn[disabled], .btn.disabled {
+    color: #b3a48d;
+    border-bottom-color: #c9bda9;
+    cursor: not-allowed;
+}
+
+/* primary вариант — заполненная */
+.btn-fill {
+    background: #2a221b;
+    color: #f5efe3;
+    padding: 16px 32px;
+    border: 1px solid #2a221b;
+    border-radius: 50px;
+}
+.btn-fill:hover {
+    background: #b85b34;
+    border-color: #b85b34;
+    color: #f5efe3;
+}
+
+/* формы */
+.form {
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 30px 0;
+}
+.form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: #8a7a68;
+}
+.form input,
+.form textarea {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #c9bda9;
+    color: #2a221b;
+    padding: 10px 0 12px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    transition: border-color .2s;
+}
+.form input:focus,
+.form textarea:focus {
+    outline: none;
+    border-bottom-color: #2a221b;
+}
+
+.err {
+    background: #f6e4d8;
+    border-left: 2px solid #b85b34;
+    color: #863c1e;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+.ok {
+    background: #e8eddb;
+    border-left: 2px solid #6e8043;
+    color: #46552a;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+}
+.muted {
+    color: #8a7a68;
+    font-size: 13px;
+}
+.muted a {
+    color: #b85b34;
+    border-bottom: 1px solid currentColor;
+}
+
+/* корзина — 2 колонки: список + sticky-итог */
+.cart-wrap {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 70px;
+    margin-top: 30px;
+    align-items: start;
+}
+.cart-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.cart-row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid #e0d6c4;
+}
+.cart-row .thumb {
+    width: 90px;
+    height: 110px;
+    background: #ece2d0;
+    overflow: hidden;
+}
+.cart-row .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cart-row .body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.cart-row .body .b-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+}
+.cart-row .body .b-sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8a7a68;
+}
+.cart-row .body .b-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 6px;
+}
+.cart-row .body .b-controls .qty-form input {
+    width: 68px;
+    padding: 5px 4px 5px 8px;
+    border: 0;
+    border-bottom: 1px solid #c9bda9;
+    background: transparent;
+    color: #2a221b;
+    text-align: left;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    -webkit-appearance: auto;
+    appearance: auto;
+    accent-color: #b85b34;
+    color-scheme: light;
+}
+/* webkit: стрелки всегда видимы */
+.cart-row .body .b-controls .qty-form input::-webkit-inner-spin-button,
+.cart-row .body .b-controls .qty-form input::-webkit-outer-spin-button {
+    opacity: 1;
+    height: 100%;
+    margin-left: 4px;
+    cursor: pointer;
+}
+.cart-row .body .b-controls .del {
+    background: transparent;
+    border: 0;
+    color: #8a7a68;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Manrope', sans-serif;
+    border-bottom: 1px solid transparent;
+    padding: 0 0 2px;
+}
+.cart-row .body .b-controls .del:hover {
+    color: #b85b34;
+    border-bottom-color: #b85b34;
+}
+.cart-row .sum {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #2a221b;
+    font-style: italic;
+}
+
+.cart-summary {
+    position: sticky;
+    top: 110px;
+    padding: 30px;
+    background: #efe7d4;
+    border: 1px solid #e0d6c4;
+}
+.cart-summary h2 { margin-bottom: 24px; }
+.cart-summary .sum-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 16px 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0d6c4;
+    font-size: 14px;
+}
+.cart-summary .total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 24px 0 28px;
+}
+.cart-summary .total .lbl {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8a7a68;
+}
+.cart-summary .total .v {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: #b85b34;
+    font-style: italic;
+    line-height: 1;
+}
+
+/* чекаут */
+.checkout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 70px;
+    margin-top: 30px;
+    align-items: start;
+}
+.ck-form { padding-top: 6px; }
+.ck-items {
+    background: #efe7d4;
+    border: 1px solid #e0d6c4;
+    padding: 32px;
+}
+.ck-items table { width: 100%; border-collapse: collapse; }
+.ck-items td {
+    padding: 14px 0;
+    border-bottom: 1px solid #e0d6c4;
+    font-size: 13px;
+}
+.ck-items td:last-child { text-align: right; }
+.ck-items .ck-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid #c9bda9;
+}
+.ck-items .ck-total b {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #b85b34;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* мои заказы */
+.orders {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+.orders th, .orders td {
+    padding: 22px 12px;
+    border-bottom: 1px solid #e0d6c4;
+    text-align: left;
+    font-size: 14px;
+}
+.orders th {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8a7a68;
+    font-weight: 400;
+}
+.orders td .num-o {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: #2a221b;
+}
+.orders td a {
+    color: #b85b34;
+    border-bottom: 1px solid currentColor;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* статусы */
+.status {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid currentColor;
+    border-radius: 50px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.status-new        { color: #b85b34; }
+.status-paid       { color: #6e8043; }
+.status-shipped    { color: #4a6b8a; }
+.status-delivered  { color: #6b4a8a; }
+.status-done       { color: #8a7a68; }
+.status-cancelled  { color: #a04020; }
+
+.order-meta {
+    margin: 24px 0 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 50px;
+}
+.order-meta .lbl {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8a7a68;
+    margin-bottom: 6px;
+}
+
+/* подвал */
+.bottom {
+    border-top: 1px solid #e0d6c4;
+    padding: 40px 60px;
+    color: #8a7a68;
+    font-size: 12px;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.bottom .acc {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: #b85b34;
+    font-size: 16px;
+}
+
+/* адаптив */
+@media (max-width: 900px) {
+    .top { grid-template-columns: 1fr; gap: 16px; padding: 22px; text-align: center; }
+    .top .nav-left, .top .nav-right { justify-content: center; flex-wrap: wrap; gap: 18px; }
+    .wrap { padding: 40px 22px 80px; }
+    h1 { font-size: 44px; }
+    .hero { height: 60vh; min-height: 380px; margin: -40px -22px 50px; }
+    .hero .num { top: 22px; right: 22px; font-size: 56px; }
+    .hero .text { padding: 0 22px 32px; }
+    .hero .text h1 { font-size: 44px; }
+    .hero .text .eyebrow { margin-bottom: 10px; letter-spacing: 2.5px; }
+    .subtitle { font-size: 18px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+    .grid .card:nth-child(2n) { margin-top: 30px; }
+    .product { grid-template-columns: 1fr; gap: 30px; }
+    .product .info { padding-top: 0; }
+    .cart-wrap { grid-template-columns: 1fr; gap: 30px; }
+    .cart-summary { position: static; }
+    .checkout { grid-template-columns: 1fr; gap: 30px; }
+    .bottom { padding: 24px 22px; flex-direction: column; gap: 12px; }
+}
